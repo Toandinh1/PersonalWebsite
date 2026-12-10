@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Biology Culture Automation (BCA) | Toan Gian</title>
+  <meta name="description" content="BCA is a robotic workcell that automates plate handling for a cell-culture protocol: a robot arm, an incubator, a liquid handler and an imager, run by one host that checks every step." />
+  <link rel="canonical" href="https://toandinh1.github.io/PersonalWebsite/bca/" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Ubuntu+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="bca.css" />
+</head>
+<body>
+  <div class="page">
+
+    <nav class="crumb"><a href="../">&larr; Toan Gian</a></nav>
+
+    <header class="proj-head">
+      <p class="kicker">Project <span class="pill">In progress: simulation stage</span></p>
+      <h1>Biology Culture Automation (BCA): A Robotic Workcell for Cell Culture</h1>
+      <p class="byline">
+        <a href="../">Toan Gian</a> ·
+        <a href="https://humanx.dartmouth.edu/" target="_blank" rel="noopener">HumanX Lab, Dartmouth College</a>
+      </p>
+      <p class="jump">
+        <a href="#system">System</a>
+        <a href="#cycle">Concept animation</a>
+        <a href="#videos">Simulation videos</a>
+      </p>
+    </header>
+
+    <figure class="teaser">
+      <img src="img/workcell_concept.jpg" alt="Concept image of the workcell: an incubator, a robot arm, a liquid handler, a cell imager and a host computer on one bench" />
+      <figcaption>Concept image of the workcell. Illustration only, not the final layout.</figcaption>
+    </figure>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <p class="lead">
+        Biology Culture Automation (BCA) is a robotic workcell that automates the routine handling of a cell-culture protocol.
+        A robot arm takes a culture plate out of the incubator, hands it to a liquid handler for the liquid steps,
+        carries it to an imager for a quality check, and returns it to the incubator.
+      </p>
+      <p>
+        Long-term cultures such as brain organoids need the same careful handling every few days for months.
+        The goal of BCA is to make that handling repeatable and recorded: one host program runs the protocol,
+        commands every device, and <strong>checks the result of each step before the next one starts</strong>.
+        When a check fails, the system stops in a safe state and reports why.
+      </p>
+      <p class="status-box">
+        <strong>Current status.</strong> The full protocol is being developed and tested in simulation.
+        All videos on this page are simulation, not hardware results.
+      </p>
+    </section>
+
+    <section id="system">
+      <h2>System</h2>
+      <ul class="parts">
+        <li><h3>Robot arm and gripper</h3><p>A 7-axis arm with a force/torque sensor and custom gripper fingers. It moves plates between stations, opens the incubator inner door, and rocks plates in hand.</p></li>
+        <li><h3>Incubator and door actuator</h3><p>A standard lab incubator. A small custom actuator opens, holds and closes the outer door on command and reports the door angle.</p></li>
+        <li><h3>Liquid handler</h3><p>An Opentrons Flex does the liquid steps: remove medium, wash, add reagent, mix. The arm stays out while it runs.</p></li>
+        <li><h3>Cell imager</h3><p>A plate imager, loaded by the arm, takes the images used for quality checks.</p></li>
+        <li><h3>Cameras and tags</h3><p>A wrist camera, a fixed camera and printed fiducial tags measure where the plate, lid and doors are before and after each step.</p></li>
+        <li><h3>Host software</h3><p>One program reads the protocol, commands each device through its own adapter, tracks where every plate is, and keeps a record of every step and check.</p></li>
+      </ul>
+    </section>
+
+    <section id="cycle">
+      <div class="cycle-head">
+        <h2>How the workcell runs a culture</h2>
+        <button type="button" id="conceptToggle" class="btn">Pause</button>
+      </div>
+      <div class="concept">
+      <video id="conceptVid" muted loop playsinline preload="metadata" controls poster="img/poster_concept.jpg" src="media/bca_concept_v12.mp4"></video>
+      <ol class="chapters" id="conceptChapters">
+        <li><button type="button" data-t="0"><b>Prepare</b><span>Identify the sample, check resources, authorize the run.</span></button></li>
+        <li><button type="button" data-t="12"><b>Recover</b><span>Thaw and recover the cells.</span></button></li>
+        <li><button type="button" data-t="40"><b>Count &amp; seed</b><span>Take a QC aliquot, count, and seed the culture.</span></button></li>
+        <li><button type="button" data-t="62"><b>Culture &amp; care</b><span>Incubate, feed and check the culture.</span></button></li>
+        <li><button type="button" data-t="82"><b>Plan passage</b><span>Decide the passage and prepare the assay route.</span></button></li>
+        <li><button type="button" data-t="118"><b>Renew culture</b><span>Seed the next culture vessel and return it to the incubator.</span></button></li>
+        <li><button type="button" data-t="162"><b>Run assay</b><span>Optional branch: service an ongoing assay.</span></button></li>
+        <li><button type="button" data-t="226"><b>Review</b><span>Review the records of the run.</span></button></li>
+      </ol>
+    </div>
+    <p class="fine">Concept animation (v12), 4 min 04 s, no sound. Selected operations are shown and playback time is not process time. Interfaces and biological methods remain to be qualified.</p>
+    </section>
+
+    <section id="checks">
+      <h2>Checking every step</h2>
+      <p>
+        A lab robot that only replays motions fails silently: a plate that was not seated, or a door that did not open, is found too late.
+        In BCA every action is wrapped in checks.
+      </p>
+      <ul class="checks">
+        <li><strong>Before and after each action.</strong> Before a pick: door open, plate seated. After it: plate clear of the support, gripper still holding. A failed check blocks the next step.</li>
+        <li><strong>Interlocks between devices.</strong> No pipetting while the arm is inside the liquid handler. The arm does not enter the incubator before the door is confirmed open.</li>
+        <li><strong>Safe stop with a reason.</strong> A missing plate, a stuck door or a timeout stops the run in a safe state, with the cause and the recovery steps. There is no blind retry.</li>
+        <li><strong>A record of everything.</strong> Each run keeps its step log, check results, timestamps and video.</li>
+        <li><strong>Same protocol in simulation and on hardware.</strong> Switching from the simulator to the real devices needs no protocol change, so the software is tested before the hardware arrives.</li>
+      </ul>
+    </section>
+
+    <section id="videos">
+      <h2>Simulation videos</h2>
+      <p>
+        Recorded in simulation with the software stack that will drive the real arm.
+        These are development runs: some stop early at a check, and none of them is a hardware or validation result.
+      </p>
+      <div class="vids">
+        <figure>
+          <video controls preload="none" poster="img/poster_s01.jpg" src="media/v6_s01_doors_pick_move_place.mp4"></video>
+          <figcaption><strong>Doors, then pick, move and place.</strong> The outer and inner incubator doors open, and the arm moves a plate from the shelf to a nest outside the incubator. 3 min 47 s.</figcaption>
+        </figure>
+        <figure>
+          <video controls preload="none" poster="img/poster_s05.jpg" src="media/v6_s05_rock_cycle.mp4"></video>
+          <figcaption><strong>Rocking a plate in hand.</strong> The arm picks the plate, rocks it and places it back. 3 min 14 s.</figcaption>
+        </figure>
+        <figure>
+          <video controls preload="none" poster="img/poster_s06c.jpg" src="media/v6_s06c_plate_to_imager.mp4"></video>
+          <figcaption><strong>Plate to the imager.</strong> The arm carries a plate from the nest outside the incubator to the imager nest and returns to park. 3 min 44 s.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <p class="footer-note">
+      Last updated December 2026. Contact: <a href="../">Toan Gian</a>, HumanX Lab, Dartmouth College.
+    </p>
+  </div>
+
+  <script src="bca.js"></script>
+</body>
+</html>

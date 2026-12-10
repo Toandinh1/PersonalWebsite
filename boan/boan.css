@@ -1,0 +1,239 @@
+/* BOAN project page (same base as the BCA page). Uses the colour variables, fonts and base rules of ../styles.css. */
+
+.page {
+  width: 900px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 24px 50px;
+}
+
+.crumb { padding-top: 2.2em; font-size: 0.98rem; }
+.crumb a { color: var(--muted); }
+.crumb a:hover { color: var(--heading); }
+
+.proj-head { margin: 26px 0 24px; }
+.proj-head h1 { font-size: 38px; font-weight: 500; margin: 6px 0 12px; }
+.kicker {
+  margin: 0;
+  font-family: "Ubuntu Mono", monospace;
+  font-size: 13.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.pill {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 9px;
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  background: var(--card);
+  color: var(--strong);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.byline { margin: 0 0 14px; font-size: 1.08rem; }
+.jump { margin: 0; }
+.jump a {
+  display: inline-block;
+  margin: 0 6px 6px 0;
+  padding: 0 10px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  color: var(--strong);
+  font-size: 13.5px;
+  line-height: 1.8;
+}
+.jump a:hover { color: var(--link); }
+
+figure { margin: 0; }
+figcaption, .fine { color: var(--muted); font-size: 0.92rem; }
+.fine { margin-top: 8px; }
+
+.teaser { margin-bottom: 30px; }
+.teaser img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+.teaser figcaption { margin-top: 6px; }
+
+.status-box {
+  padding: 12px 16px;
+  border-left: 3px solid var(--badge);
+  background: var(--card);
+  border-radius: 0 4px 4px 0;
+}
+
+/* System */
+.parts {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.parts li {
+  padding: 14px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--card);
+}
+.parts p { margin: 0; }
+
+/* Protocol cycle diagram */
+.cycle-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.btn {
+  font: inherit;
+  font-size: 13.5px;
+  padding: 1px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--card);
+  color: var(--strong);
+  cursor: pointer;
+}
+.btn:hover { border-color: var(--link); color: var(--link); }
+
+#routeSvg { display: block; width: 100%; height: auto; }
+#routeSvg text { font-family: "Crimson Pro", Georgia, serif; text-anchor: middle; }
+.st { fill: var(--card); stroke: var(--rule); stroke-width: 1.5; }
+.st.host { stroke: var(--badge); }
+.st.arm { fill: var(--bg); stroke: var(--badge); stroke-width: 2; }
+.st-t { fill: var(--strong); font-size: 17px; font-weight: 600; }
+.st-s { fill: var(--muted); font-size: 13px; }
+.link { fill: none; stroke: var(--rule); stroke-width: 1.5; stroke-dasharray: 3 5; }
+.door { fill: var(--muted); }
+.door.inner { fill: var(--link); opacity: 0.7; }
+.route-line { fill: none; stroke: var(--link); stroke-width: 2; stroke-dasharray: 6 6; opacity: 0.75; }
+.plate { fill: var(--badge); }
+.wells circle { fill: #fff; opacity: 0.85; }
+
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  counter-reset: s;
+}
+.steps li {
+  counter-increment: s;
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--rule);
+  border-radius: 4px;
+  font-size: 0.93rem;
+  line-height: 1.4;
+  transition: border-color 0.2s, background 0.2s;
+}
+.steps li::before {
+  content: counter(s);
+  display: block;
+  font-family: "Ubuntu Mono", monospace;
+  font-size: 13px;
+  color: var(--muted);
+}
+.steps li b { color: var(--strong); font-weight: 600; }
+.steps li.on { border-top-color: var(--link); background: var(--card); }
+
+/* Checks */
+.checks { padding-left: 1.2em; }
+.checks li { margin-bottom: 8px; }
+
+/* Videos */
+.vids {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.vids video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 6px;
+}
+.vids figcaption { margin-top: 6px; line-height: 1.4; }
+
+/* Roadmap */
+.road { list-style: none; padding: 0; margin-bottom: 8px; }
+.road li {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 14px;
+  padding: 10px 0 10px 16px;
+  border-left: 2px solid var(--rule);
+  position: relative;
+}
+.road li::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 18px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--muted);
+}
+.road li.now::before { background: var(--link); border-color: var(--link); }
+.road .when {
+  font-family: "Ubuntu Mono", monospace;
+  font-size: 14px;
+  color: var(--muted);
+  padding-top: 3px;
+}
+
+@media (max-width: 900px) {
+  .page { padding: 0 18px 40px; }
+  .proj-head h1 { font-size: 30px; }
+  .vids { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 620px) {
+  .parts { grid-template-columns: 1fr; }
+  .road li { grid-template-columns: 1fr; gap: 0; }
+}
+
+/* Concept animation */
+.concept video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #fff; border: 1px solid var(--rule); border-radius: 6px; }
+.chapters { list-style: none; padding: 0; margin: 12px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; counter-reset: c; }
+.chapters li { counter-increment: c; }
+.chapters button { width: 100%; height: 100%; text-align: left; font: inherit; font-size: 0.9rem; line-height: 1.35; color: var(--text); background: var(--bg); border: 1px solid var(--rule); border-top: 3px solid var(--rule); border-radius: 4px; padding: 8px 10px; cursor: pointer; display: grid; gap: 2px; align-content: start; }
+.chapters button b { color: var(--strong); font-weight: 600; font-size: 0.98rem; }
+.chapters button b::before { content: counter(c) ". "; color: var(--muted); }
+.chapters button:hover { border-color: var(--link); }
+.chapters button.on { border-top-color: var(--link); background: var(--card); }
+@media (max-width: 900px) { .chapters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* BOAN page additions */
+.wide { margin-bottom: 20px; }
+.wide img, .pair img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+.wide figcaption, .pair figcaption { margin-top: 6px; line-height: 1.4; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.pair img { aspect-ratio: 5 / 3; object-fit: cover; }
+.tag {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 0 7px;
+  border-radius: 3px;
+  font-family: "Ubuntu Mono", monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #fff;
+  vertical-align: 1px;
+}
+.tag.concept { background: var(--muted); }
+.tag.built { background: var(--badge); }
+@media (max-width: 900px) { .pair { grid-template-columns: 1fr; } }

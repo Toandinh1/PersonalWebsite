@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BOAN: Brain Organoid Artificial Nose | Toan Gian</title>
+  <meta name="description" content="BOAN is a benchtop platform that keeps a brain organoid alive on a multi-electrode array, delivers a controlled odor stimulus and records the neural response." />
+  <link rel="canonical" href="https://toandinh1.github.io/PersonalWebsite/boan/" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Ubuntu+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="boan.css" />
+</head>
+<body>
+  <div class="page">
+
+    <nav class="crumb"><a href="../">&larr; Toan Gian</a></nav>
+
+    <header class="proj-head">
+      <p class="kicker">Project <span class="pill">Ongoing</span></p>
+      <h1>BOAN: Brain Organoid Artificial Nose</h1>
+      <p class="byline">
+        <a href="../">Toan Gian</a> ·
+        <a href="https://humanx.dartmouth.edu/" target="_blank" rel="noopener">HumanX Lab, Dartmouth College</a>
+      </p>
+    </header>
+
+    <section id="overview">
+      <h2>Overview</h2>
+      <p class="lead">
+        BOAN is a biosensor project. A human brain organoid carries olfactory receptors, the same biology the nose uses to recognize smells.
+        When a chemical reaches those receptors, the neurons fire in a pattern.
+        If the tissue can be kept alive and those patterns recorded reliably, it becomes a living chemical sensor.
+      </p>
+      <p>
+        The platform is a benchtop workstation with one job: keep a brain organoid healthy on a recording chip for days,
+        deliver a controlled odor stimulus, and record the neural response cleanly enough to trust.
+        The organoid sits on a <strong>multi-electrode array (MEA)</strong> in a sealed chamber, fed by a slow, continuous flow of warm culture medium.
+      </p>
+    </section>
+
+    <section id="built">
+      <h2>What is built</h2>
+      <p>Bench prototypes, photographed in the lab. They are development hardware, not the packaged instrument.</p>
+      <div class="pair">
+        <figure>
+          <img src="img/built_perfusion.jpg" alt="Photo of the perfusion prototype on a bench: gas cylinder, mass flow controller, micropump, bubble detector, flow sensor, chamber on a thermal stack and microcontroller boards" loading="lazy" />
+          <figcaption><span class="tag built">Built</span> <strong>Perfusion system.</strong> A piezo micropump moves medium from the reservoir through a bubble detector and a liquid flow sensor into the chamber, which sits on its thermal stack. A gas line with a mass flow controller supplies the gas mix. A microcontroller runs the pump, reads the sensors and logs the data.</figcaption>
+        </figure>
+        <figure>
+          <img src="img/built_readout.jpg" alt="Photo of the signal readout prototype: a microcontroller board with an acquisition board, a flex cable and the electrode chip holder with test clips" loading="lazy" />
+          <figcaption><span class="tag built">Built</span> <strong>Signal readout.</strong> The acquisition board, on a microcontroller board, connects through a flex cable to the holder that contacts the MEA chip. Here a test signal is injected through clips to check the recording chain from the electrode contacts to the host.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <p class="footer-note">
+      Last updated December 2026. Contact: <a href="../">Toan Gian</a>, HumanX Lab, Dartmouth College.
+    </p>
+  </div>
+</body>
+</html>
