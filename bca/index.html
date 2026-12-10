@@ -50,10 +50,6 @@
         commands every device, and <strong>checks the result of each step before the next one starts</strong>.
         When a check fails, the system stops in a safe state and reports why.
       </p>
-      <p class="status-box">
-        <strong>Current status.</strong> The full protocol is being developed and tested in simulation.
-        All videos on this page are simulation, not hardware results.
-      </p>
     </section>
 
     <section id="system">
@@ -87,21 +83,6 @@
       </ol>
     </div>
     <p class="fine">Concept animation (v12), 4 min 04 s, no sound. Selected operations are shown and playback time is not process time. Interfaces and biological methods remain to be qualified.</p>
-    </section>
-
-    <section id="checks">
-      <h2>Checking every step</h2>
-      <p>
-        A lab robot that only replays motions fails silently: a plate that was not seated, or a door that did not open, is found too late.
-        In BCA every action is wrapped in checks.
-      </p>
-      <ul class="checks">
-        <li><strong>Before and after each action.</strong> Before a pick: door open, plate seated. After it: plate clear of the support, gripper still holding. A failed check blocks the next step.</li>
-        <li><strong>Interlocks between devices.</strong> No pipetting while the arm is inside the liquid handler. The arm does not enter the incubator before the door is confirmed open.</li>
-        <li><strong>Safe stop with a reason.</strong> A missing plate, a stuck door or a timeout stops the run in a safe state, with the cause and the recovery steps. There is no blind retry.</li>
-        <li><strong>A record of everything.</strong> Each run keeps its step log, check results, timestamps and video.</li>
-        <li><strong>Same protocol in simulation and on hardware.</strong> Switching from the simulator to the real devices needs no protocol change, so the software is tested before the hardware arrives.</li>
-      </ul>
     </section>
 
     <section id="videos">
